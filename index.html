@@ -6,9 +6,9 @@
 <title>Сокрытое солнце — серия 1</title>
 <meta name="claude:search" content="Играбельная визуальная новелла в сеттинге Древнего Египта: первая серия истории о жрице Сатмут. Игрок читает сцены, делает выборы (в том числе платные и на время), листает журнал и сохраняется. Рисованные фоны храмов Карнака и Нила в тёплой сепии, спрайты персонажей, интерфейс с папирусным окном текста, картушем с именем и золотом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oranienbaum&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--lapis:#3b2414;--lapis2:#1a0f08;--lz:#1f3a7a;--gold:#d8ab4c;--gold2:#f3d68b;--turq:#2c9a92;--carn:#b2422a;--pap:#ecdcae;--ink:#2a1a0c;--glyph:'Noto Sans Egyptian Hieroglyphs';--serif:'Old Standard TT',Georgia,serif;--sc:'Oranienbaum','Old Standard TT',Georgia,serif;--frieze:repeating-linear-gradient(90deg,var(--gold) 0 4px,var(--lz) 4px 13px,var(--gold) 13px 17px,var(--turq) 17px 26px,var(--gold) 26px 30px,var(--carn) 30px 39px)}
+:root{color-scheme:dark;--lapis:#3b2414;--lapis2:#1a0f08;--lz:#1f3a7a;--gold:#d8ab4c;--gold2:#f3d68b;--turq:#2c9a92;--carn:#b2422a;--pap:#ecdcae;--ink:#2a1a0c;--glyph:'Noto Sans Egyptian Hieroglyphs';--serif:'Alegreya',Georgia,serif;--sc:'El Messiri','Alegreya',Georgia,serif;--frieze:repeating-linear-gradient(90deg,var(--gold) 0 4px,var(--lz) 4px 13px,var(--gold) 13px 17px,var(--turq) 17px 26px,var(--gold) 26px 30px,var(--carn) 30px 39px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#05060c;color:var(--pap);font:18px/1.5 var(--serif);overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -92,13 +92,13 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 #top.hid{display:none}
 </style>
 <div id="top" class="hid">
-  <div id="gems" title="Анхи — валюта платных выборов"><span class="g">𓋹</span><span id="gemN">15</span></div>
+  <div id="gems" title="Анхи — валюта платных выборов"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="4" ry="4.8"/><path d="M12 11.3V22M5 13h14"/></svg><span id="gemN">15</span></div>
   <div id="menu">
-    <button id="bSnd" aria-pressed="true"><span class="g">𓌉</span>звук</button>
-    <button id="bLog"><span class="g">𓂀</span>журнал</button>
-    <button id="bAuto" aria-pressed="false"><span class="g">𓆣</span>авто</button>
-    <button id="bSave"><span class="g">𓏞</span>сохр.</button>
-    <button id="bHome"><span class="g">𓉐</span>меню</button>
+    <button id="bSnd" aria-pressed="true" aria-label="Звук" title="Звук"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <button id="bLog" aria-label="Журнал" title="Журнал"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M9 18l-2 3M12 18v3"/></svg></button>
+    <button id="bAuto" aria-pressed="false" aria-label="Автопрокрутка" title="Автопрокрутка"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+    <button id="bSave" aria-label="Сохранения" title="Сохранения"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M6 7c0-2 12-2 12 0"/><path d="M9 11h6M9 14h6M9 17h4"/></svg></button>
+    <button id="bHome" aria-label="В меню" title="В меню"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M7.5 11h9M5 15h14"/></svg></button>
   </div>
 </div>
 
@@ -121,7 +121,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 <div id="box" class="hid">
   <div id="nm" class="hid"></div>
   <div id="tx"></div>
-  <div id="more">𓋹</div>
+  <div id="more"></div>
 </div>
 
 <style>
@@ -229,11 +229,10 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
     <div class="sub">Серия первая. Утро после</div>
     <div class="band"></div>
     <div class="btns">
-      <button class="tb" id="tNew">Начать</button>
-      <button class="tb" id="tCont" hidden>Продолжить</button>
-      <button class="tb" id="tLoad">Загрузить</button>
+      <button class="tb" id="tNew"><span>Начать</span></button>
+      <button class="tb" id="tCont" hidden><span>Продолжить</span></button>
+      <button class="tb" id="tLoad"><span>Загрузить</span></button>
     </div>
-    <div class="note">Прототип по аутлайну первой серии. 18+</div>
   </div>
 </div>
 
@@ -258,6 +257,66 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 <div id="logOv" class="ov hid"><div class="panel"><button class="x" aria-label="Закрыть">✕</button><h3>Журнал</h3><div class="body" id="logBody"></div></div></div>
 <div id="saveOv" class="ov hid"><div class="panel"><button class="x" aria-label="Закрыть">✕</button><h3 id="saveH">Сохранения</h3><div class="body" id="saveBody"></div></div></div>
 <div id="endOv" class="ov hid" style="background:rgba(0,0,0,.85)"><div class="panel end"><h3>Конец первой серии</h3><div class="body" id="endBody"></div></div></div>
+
+<style>
+/* --- polish: шрифты, кнопки, читаемость --- */
+body{font-size:19px}
+#menu{gap:8px}
+#menu button{width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;border:none;background:radial-gradient(circle at 50% 35%,#5a3a1c,#1c1008 72%);box-shadow:0 0 0 2px var(--gold),0 0 0 4px #1c1008,0 0 0 5px rgba(216,171,76,.45),0 6px 16px rgba(0,0,0,.55)}
+#menu button .g{font-size:22px;margin:0;color:var(--gold2)}
+#menu button:hover{background:radial-gradient(circle at 50% 35%,#7a4f24,#24150a 72%)}
+#menu button[aria-pressed=true]{background:radial-gradient(circle at 50% 35%,#f3d68b,#b8862f 75%)}
+#menu button[aria-pressed=true] .g{color:#1c1008}
+#bSnd[aria-pressed=false]{opacity:.5}
+#gems{height:48px;padding:0 18px 0 12px;font:600 21px var(--sc);border:none;background:linear-gradient(#3b2414,#1a0f08);box-shadow:0 0 0 2px var(--gold),0 0 0 4px #1c1008,0 6px 16px rgba(0,0,0,.5)}
+#gems .g{font-size:24px}
+#nm{font:600 clamp(20px,2.4vw,26px)/1.2 var(--sc);padding:5px 32px 6px 26px}
+#box{font-size:clamp(19px,2.2vw,24px);line-height:1.55}
+#tx.th{font-style:italic}
+.tb,.opt,.sb{--cut:12px;position:relative;border:none;border-radius:0;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% 50%,calc(100% - var(--cut)) 100%,var(--cut) 100%,0 50%);background:linear-gradient(180deg,#f6dc93,#c8963a 45%,#8a5a1c);padding:2px;box-shadow:none}
+.tb>span,.opt>span,.sb>span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:inherit;clip-path:inherit;background:linear-gradient(180deg,#43281a,#1c1008 70%);padding:0 calc(var(--cut) + 18px);position:relative;overflow:hidden}
+.tb>span::after,.opt>span::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,226,150,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s ease}
+.tb:hover>span::after,.opt:hover:not(:disabled)>span::after,.tb:focus-visible>span::after{transform:translateX(120%)}
+.tb{min-height:58px;font:600 23px var(--sc);color:var(--gold2)}
+.tb:active,.opt:active:not(:disabled){transform:translateY(1px) scale(.99)}
+#title .btns{width:min(340px,82vw);gap:14px}
+.opt{min-height:62px;padding:2px;text-align:left;font:500 clamp(19px,2.2vw,22px)/1.3 var(--serif);color:#f6e7c4}
+.opt>span{justify-content:flex-start;padding:12px calc(var(--cut) + 18px) 12px calc(var(--cut) + 44px);min-height:58px}
+.opt::before{left:calc(var(--cut) + 12px);z-index:2;color:var(--gold2)}
+.opt:hover:not(:disabled){transform:translateX(3px);background:linear-gradient(180deg,#fff0b8,#e0b24f 45%,#a06c22)}
+.opt .cost{margin-left:auto;float:none;font:600 18px var(--sc);padding:2px 12px;background:linear-gradient(#b2422a,#7a2414);border-radius:999px}
+.ctitle{font:600 21px var(--sc)}
+#choices .wrap{width:min(680px,100%);gap:14px}
+.sb{min-height:50px;font:600 18px var(--sc);color:var(--gold2)}
+.sb>span{min-height:46px;padding:0 calc(var(--cut) + 14px)}
+.sb:disabled{opacity:.4}
+.slot .i small{font-size:16px}
+.lg{font-size:19px}
+#toast{font:600 18px var(--sc);padding:8px 20px;top:78px;white-space:normal;max-width:90vw;text-align:center}
+#intro .skip{font:600 17px var(--sc);padding:10px 20px;color:#d9c28a;border-color:#8a7148;background:rgba(0,0,0,.35)}
+#intro .ln small{font-size:clamp(18px,2.2vw,24px)}
+#card .num{font:600 clamp(20px,2.6vw,26px) var(--sc)}
+#card h2{font:700 clamp(36px,6vw,60px)/1.05 var(--sc)}
+#title h1{font:700 clamp(44px,7.5vw,84px)/1.02 var(--sc)}
+#title .sub{font-size:clamp(19px,2.3vw,23px)}
+.panel h3{font:700 30px var(--sc)}
+.end .row{font-size:18px}
+/* landscape phones */
+@media (max-height:500px){
+ #box{min-height:0;padding:22px 20px 16px;font-size:18px;bottom:8px}
+ #nm{top:-20px;font-size:19px}
+ #top{padding-top:6px}#menu button,#gems{width:42px;height:42px}#gems{width:auto}
+ .ch{height:100%}
+ #choices{align-items:start;overflow:auto}
+ .opt,.opt>span{min-height:50px}
+ #card h2{font-size:34px}
+}
+@media (max-width:420px){
+ #menu{gap:6px}#menu button{width:44px;height:44px}#menu button .g{font-size:20px}
+ #gems{height:44px;font-size:19px;padding:0 14px 0 10px}
+ #box{padding:30px 18px 22px}
+}
+</style>
 
 <script>
 {
@@ -300,11 +359,11 @@ const AU={ctx:null,on:true,cur:null,loops:[],
   heart(){for(let i=0;i<3;i++){S.tone(62,{t:i*1.05,a:.005,r:.18,vol:.7,wet:.05,f2:38});S.tone(55,{t:i*1.05+.28,a:.005,r:.16,vol:.45,wet:.05,f2:34})}},
   drip(){S.tone(1500,{r:.12,vol:.18,wet:.6,f2:520});S.tone(1300,{t:.9,r:.12,vol:.14,wet:.6,f2:480})},
   ring(){S.tone(6300,{a:.6,hold:1.2,r:1.4,vol:.06,wet:.1});S.tone(6340,{a:.6,hold:1.2,r:1.4,vol:.04,wet:.1});S.duck(3.2)},
-  growl(){S.tone(68,{type:'sawtooth',a:.1,hold:.9,r:.6,vol:.12,wet:.4,vib:9});S.noise({ft:'lowpass',f:380,a:.1,hold:.9,r:.6,vol:.25,wet:.4,brown:true})},
-  retch(){S.noise({f:420,q:2,a:.05,hold:.25,r:.3,vol:.18,wet:.2});S.noise({t:.5,f:380,q:2,a:.05,hold:.2,r:.3,vol:.14,wet:.2})},
+  growl(){for(let i=0;i<3;i++)S.noise({t:i*.35,f:2200+Math.random()*1500,q:5,a:.15,hold:.1,r:.35,vol:.07,wet:.8});S.tone(880,{a:.6,r:1.2,vol:.02,wet:.9,f2:830})},
+  retch(){},
   linen(){S.noise({f:2400,f2:900,q:.7,a:.2,hold:.2,r:.4,vol:.12,wet:.2})},
   tear(){S.noise({f:3200,q:4,a:.005,hold:.18,r:.12,vol:.3,wet:.3});for(let i=0;i<5;i++)S.noise({t:i*.035,f:2000+i*300,q:8,r:.03,vol:.15,wet:.2})},
-  steps(){for(let i=0;i<4;i++)S.noise({t:i*.42,ft:'lowpass',f:500,r:.07,vol:.22,wet:.6})},
+  steps(){for(let i=0;i<4;i++)S.noise({t:i*.42,f:1400,q:1.5,r:.05,vol:.1,wet:.6})},
   chime(){[1568,2093,2637].forEach((f,i)=>S.tone(f,{t:i*.12,r:1.6,vol:.07,wet:.7}))},
  })[k]?.()},
  duck(s){if(!this.amG)return;const g=this.amG.gain,t=this.t;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.2);g.setTargetAtTime(1,t+s,.8)},
@@ -321,7 +380,7 @@ const AU={ctx:null,on:true,cur:null,loops:[],
   const bird=()=>every(4000,9000,()=>{const b=2600+Math.random()*1600;for(let k=0;k<2+Math.floor(Math.random()*3);k++)S.tone(b,{t:k*.13,a:.01,r:.08,vol:.03,wet:.35,f2:b*1.35})});
   ({
    intro(){pad([41.2,61.7],'sawtooth',.06,180);air('lowpass',300,.05,.7,.08)},
-   night(){pad([55,82.4],'sawtooth',.05,220);air('lowpass',420,.04,.7,.1);crackle();every(7000,12000,()=>S.sfx('growl'))},
+   night(){pad([55,82.4],'sawtooth',.05,220);air('lowpass',420,.04,.7,.1);crackle()},
    morning(){air('bandpass',1400,.018,.5,.05);bird();pad([146.8,220],'sine',.025,900)},
    temple(){pad([73.4,110,146.8],'sawtooth',.035,520);crackle();ney(293.7)},
    hall(){air('bandpass',260,.06,2,.06);pad([61.7,92.5],'sine',.05,300);every(6000,11000,()=>S.sfx('steps'));ney(220)},
@@ -599,7 +658,7 @@ function overlay(){return['#logOv','#saveOv','#endOv','#title'].some(s=>!$(s).cl
 function choice(c){
  dim(null);wait='choice';AU.sfx('gong');
  const w=$('#choices .wrap');
- w.innerHTML=(c.cap?`<div class="ctitle">${c.cap}</div>`:'')+c.ch.map((o,i)=>`<button class="opt" data-i="${i}" ${o.cost&&o.cost>G.gems?'disabled':''}>${o.cost?`<span class="cost"><span class="g">𓋹</span> ${o.cost}</span>`:''}${o.t}</button>`).join('')+(c.timer?`<div id="timer"><i></i></div>`:'');
+ w.innerHTML=(c.cap?`<div class="ctitle">${c.cap}</div>`:'')+c.ch.map((o,i)=>`<button class="opt" data-i="${i}" ${o.cost&&o.cost>G.gems?'disabled':''}><span>${o.t}${o.cost?`<b class="cost"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="4" ry="4.8"/><path d="M12 11.3V22M5 13h14"/></svg> ${o.cost}</b>`:''}</span></button>`).join('')+(c.timer?`<div id="timer"><i></i></div>`:'');
  $('#choices').classList.remove('hid');
  w.querySelectorAll('.opt').forEach(b=>b.onclick=e=>{e.stopPropagation();pick(c,+b.dataset.i)});
  clearTimeout(timerT);
@@ -622,7 +681,7 @@ function end(){
   row('Хонсумес',f.khon>=3?'Он почти сказал главное. И почти уверен, что ты ответила бы «да».':f.khon>=1?'Тебе он доверяет больше, чем кому-либо.':'Он так и не решился.')+
   row('Память',f.mem?'Ты помнишь, каким тёплым было золото.':'Ты отогнала воспоминание. Но оно не ушло.')+
   `<p style="margin:14px 0 6px;font-style:italic">Сказала ли Сатмут это вслух — и кто её услышал? Узнаете во второй серии.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="sb" id="eAgain">Сыграть заново</button><button class="sb" id="eHome">В меню</button></div>`;
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="sb" id="eAgain"><span>Сыграть заново</span></button><button class="sb" id="eHome"><span>В меню</span></button></div>`;
  $('#endOv').classList.remove('hid');
  $('#eAgain').onclick=()=>{$('#endOv').classList.add('hid');start()};
  $('#eHome').onclick=()=>{$('#endOv').classList.add('hid');home()};
@@ -674,7 +733,7 @@ function slots(canSave){
  $('#saveH').textContent=canSave?'Сохранения':'Загрузка';
  $('#saveBody').innerHTML=[1,2,3].map(n=>{const s=LS.get('satmut.slot'+n);const c=s&&S[s.i];
   const where=s?(()=>{for(let j=s.i;j>=0;j--)if(S[j].title)return S[j].title+'. '+S[j].h;return ''})():'';
-  return `<div class="slot"><div class="i"><b>Табличка ${n}</b><small>${s?where+' · '+fmt(s.t):'пусто'}</small></div>${canSave?`<button class="sb" data-s="${n}">Записать</button>`:''}<button class="sb" data-l="${n}" ${s?'':'disabled'}>Загрузить</button></div>`}).join('');
+  return `<div class="slot"><div class="i"><b>Табличка ${n}</b><small>${s?where+' · '+fmt(s.t):'пусто'}</small></div>${canSave?`<button class="sb" data-s="${n}"><span>Записать</span></button>`:''}<button class="sb" data-l="${n}" ${s?'':'disabled'}><span>Загрузить</span></button></div>`}).join('');
  $('#saveBody').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{toast(LS.set('satmut.slot'+b.dataset.s,snap())?'Записано на табличку':'Браузер не даёт сохранять');slots(true)});
  $('#saveBody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const s=LS.get('satmut.slot'+b.dataset.l);if(s){$('#saveOv').classList.add('hid');load(s)}});
  $('#saveOv').classList.remove('hid');
@@ -703,5 +762,15 @@ const boot=d=>{if(d&&d.i!=null&&d.bg!==undefined)load(d);else refreshTitle()};
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
+
+<style>
+#menu button svg{color:var(--gold2);display:block}
+#menu button[aria-pressed=true] svg{color:#1c1008}
+#gems svg{color:var(--gold2)}
+.opt .cost{display:inline-flex;align-items:center;gap:4px}
+.opt::before{content:"";font:0/0 a;width:10px;height:10px;background:var(--gold2);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 8px rgba(255,210,120,.8)}
+#more{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--gold);right:22px;bottom:12px}
+@media (max-height:500px){#choices{padding-top:64px}}
+</style>
 </body>
 </html>
