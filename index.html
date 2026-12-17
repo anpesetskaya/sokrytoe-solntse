@@ -6,9 +6,9 @@
 <title>Сокрытое солнце — серия 1</title>
 <meta name="claude:search" content="Играбельная визуальная новелла в сеттинге Древнего Египта: первая серия истории о жрице Сатмут. Игрок читает сцены, делает выборы (в том числе платные и на время), листает журнал и сохраняется. Рисованные фоны храмов Карнака и Нила в тёплой сепии, спрайты персонажей, интерфейс с папирусным окном текста, картушем с именем и золотом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Forum&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oranienbaum&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--lapis:#3b2414;--lapis2:#1a0f08;--lz:#1f3a7a;--gold:#d8ab4c;--gold2:#f3d68b;--turq:#2c9a92;--carn:#b2422a;--pap:#ecdcae;--ink:#2a1a0c;--glyph:'Noto Sans Egyptian Hieroglyphs';--serif:'PT Serif',Georgia,serif;--sc:'Forum','PT Serif',Georgia,serif;--frieze:repeating-linear-gradient(90deg,var(--gold) 0 4px,var(--lz) 4px 13px,var(--gold) 13px 17px,var(--turq) 17px 26px,var(--gold) 26px 30px,var(--carn) 30px 39px)}
+:root{color-scheme:dark;--lapis:#3b2414;--lapis2:#1a0f08;--lz:#1f3a7a;--gold:#d8ab4c;--gold2:#f3d68b;--turq:#2c9a92;--carn:#b2422a;--pap:#ecdcae;--ink:#2a1a0c;--glyph:'Noto Sans Egyptian Hieroglyphs';--serif:'Old Standard TT',Georgia,serif;--sc:'Oranienbaum','Old Standard TT',Georgia,serif;--frieze:repeating-linear-gradient(90deg,var(--gold) 0 4px,var(--lz) 4px 13px,var(--gold) 13px 17px,var(--turq) 17px 26px,var(--gold) 26px 30px,var(--carn) 30px 39px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#05060c;color:var(--pap);font:18px/1.5 var(--serif);overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -29,6 +29,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .ch{position:absolute;bottom:0;height:96%;transform:translateX(-50%);transition:filter .35s,left .5s;filter:drop-shadow(0 10px 30px rgba(20,8,0,.55))}
 .ch img{height:100%;width:auto;display:block}
 .ch.l{left:26%}.ch.c{left:50%}.ch.r{left:74%}
+@media (max-aspect-ratio:4/5){.ch.l{left:36%}.ch.r{left:64%}}
 .ch.in{animation:rise .6s ease both}
 @keyframes rise{from{opacity:0;transform:translate(-50%,24px)}}
 .ch.dim{filter:brightness(.55) saturate(.75) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
@@ -57,10 +58,10 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 <style>
 #top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px max(12px,env(safe-area-inset-right)) 0 12px;z-index:5;pointer-events:none}
 #top>*{pointer-events:auto}
-#gems{display:flex;align-items:center;gap:8px;background:linear-gradient(var(--lapis),var(--lapis2));border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px 4px 10px;color:var(--gold2);font:600 18px var(--sc)}
+#gems{display:flex;align-items:center;gap:8px;background:linear-gradient(var(--lapis),var(--lapis2));border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px 4px 10px;color:var(--gold2);font:400 18px var(--sc)}
 #gems .g{font-size:22px}
 #menu{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#menu button{background:linear-gradient(var(--lapis),var(--lapis2));border:1.5px solid var(--gold);color:var(--gold2);border-radius:8px;min-width:54px;min-height:48px;padding:3px 8px;display:grid;place-items:center;line-height:1;font:600 13px var(--sc)}
+#menu button{background:linear-gradient(var(--lapis),var(--lapis2));border:1.5px solid var(--gold);color:var(--gold2);border-radius:8px;min-width:54px;min-height:48px;padding:3px 8px;display:grid;place-items:center;line-height:1;font:400 13px var(--sc)}
 #menu button .g{font-size:20px;margin-bottom:3px}
 #menu button[aria-pressed=true]{background:var(--gold);color:var(--lapis2)}
 #menu button:hover{border-color:var(--gold2)}
@@ -111,7 +112,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 .opt:disabled{opacity:.5;cursor:not-allowed}
 .opt .cost{float:right;margin-left:12px;background:var(--carn);color:#fff1cc;border:1px solid var(--gold2);border-radius:999px;padding:1px 10px;font-size:16px;white-space:nowrap}
 .opt .cost .g{font-size:16px}
-.ctitle{text-align:center;color:var(--gold2);font:700 18px var(--sc);text-shadow:0 2px 8px #000}
+.ctitle{text-align:center;color:var(--gold2);font:400 18px var(--sc);text-shadow:0 2px 8px #000}
 #timer{height:8px;border:1px solid var(--gold);border-radius:99px;overflow:hidden;background:rgba(0,0,0,.5)}
 #timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--carn),var(--gold));transform-origin:left}
 #toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:9;background:linear-gradient(var(--lapis),var(--lapis2));border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 18px;font:600 17px var(--serif);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
@@ -122,8 +123,8 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 
 <style>
 #card{z-index:7;background:radial-gradient(circle at 50% 45%,rgba(40,24,12,.9),rgba(8,4,2,.97));text-align:center;cursor:pointer}
-#card .num{font:700 clamp(18px,2.4vw,24px) var(--sc);color:var(--gold)}
-#card h2{margin:6px 0 10px;font:700 clamp(34px,5vw,54px)/1.05 var(--sc);color:var(--gold2)}
+#card .num{font:400 clamp(18px,2.4vw,24px) var(--sc);color:var(--gold)}
+#card h2{margin:6px 0 10px;font:400 clamp(34px,5vw,54px)/1.05 var(--sc);color:var(--gold2)}
 #card p{margin:0 auto;max-width:34em;color:#cdbf98;font-style:italic;font-size:19px}
 #card .band{width:min(420px,70vw);height:9px;margin:18px auto;background:var(--frieze);border:1px solid var(--gold)}
 #big{z-index:7;background:#000;cursor:pointer}
@@ -145,7 +146,20 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 .tb{background:linear-gradient(#4a2e18,var(--lapis2));border:2px solid var(--gold);color:var(--gold2);border-radius:6px;min-height:52px;font:400 22px var(--sc);box-shadow:0 0 0 4px rgba(26,15,8,.8)}
 .tb:hover{background:linear-gradient(#5e3a1e,#24150a)}
 #title .note{margin-top:16px;font-size:14px;color:#b8a582}
-@media(max-width:760px){#title .tsp{opacity:.35}}
+#title .split{display:none}
+@media (max-aspect-ratio:4/5){
+ #title{place-items:end center}
+ #title .tsp{display:none}
+ #title .split{display:block;position:absolute;inset:0}
+ #title .half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+ #title .half.a{left:0}#title .half.b{left:50%}
+ #title .half img{position:absolute;max-width:none}
+ #title .half.a img{width:385vw;left:-125.7vw;top:calc(30vh - 132.9vw);filter:brightness(.9)}
+ #title .half.b img{width:540vw;left:-270vw;top:calc(30vh - 294vw);filter:brightness(.95) saturate(1.05)}
+ #title .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,var(--gold2) 15%,var(--gold2) 60%,transparent);box-shadow:0 0 14px 2px rgba(255,200,90,.7)}
+ #title .split::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(14,8,3,.85) 58%,#0e0803 75%)}
+ #title .in{background:none;padding:0 20px max(36px,env(safe-area-inset-bottom))}
+}
 </style>
 <style>
 #intro{position:fixed;inset:0;z-index:11;background:#000;overflow:hidden;display:none}
@@ -184,6 +198,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
   <div class="tbg"></div>
   <img class="tsp a" src="img/satmut.webp" alt="">
   <img class="tsp b" src="img/amun.webp" alt="">
+  <div class="split"><div class="half a"><img src="img/satmut.webp" alt=""></div><div class="half b"><img src="img/amun.webp" alt=""></div><i class="seam"></i></div>
   <div class="in">
     <h1>Сокрытое солнце</h1>
     <div class="sub">Серия первая. Утро после</div>
@@ -200,7 +215,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 <style>
 .panel{background:linear-gradient(170deg,#f3e6bd,#e2cb8f);color:var(--ink);border:3px solid var(--lapis);outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;width:min(760px,100%);max-height:84vh;display:flex;flex-direction:column;position:relative}
 .panel::before{content:"";height:9px;background:var(--frieze);border-bottom:2px solid var(--lapis);flex:none}
-.panel h3{margin:14px 20px 6px;font:700 28px var(--sc);color:var(--lapis)}
+.panel h3{margin:14px 20px 6px;font:400 28px var(--sc);color:var(--lapis)}
 .panel .body{overflow:auto;padding:4px 20px 16px}
 .panel .x{position:absolute;right:10px;top:16px;background:var(--lapis);color:var(--gold2);border:1.5px solid var(--gold);border-radius:50%;width:44px;height:44px;font-size:20px}
 .lg{font-size:19px;padding:8px 0;border-bottom:1px solid rgba(42,26,12,.15)}
@@ -210,7 +225,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 .slot{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(42,26,12,.15);flex-wrap:wrap}
 .slot .i{flex:1 1 220px}
 .slot .i small{display:block;color:#6b5636}
-.sb{background:var(--lapis);color:var(--gold2);border:1.5px solid var(--gold);border-radius:6px;min-height:44px;padding:0 16px;font:600 17px var(--sc)}
+.sb{background:var(--lapis);color:var(--gold2);border:1.5px solid var(--gold);border-radius:6px;min-height:44px;padding:0 16px;font:400 17px var(--sc)}
 .sb:disabled{opacity:.4;cursor:not-allowed}
 .end .row{margin:10px 0;padding:10px 14px;background:rgba(59,36,20,.08);border-left:4px solid var(--gold)}
 .end .row b{display:block;font-family:var(--sc);color:var(--lapis);font-size:19px}
