@@ -30,9 +30,6 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .ch img{height:100%;width:auto;display:block}
 .ch.l{left:26%}.ch.c{left:50%}.ch.r{left:74%}
 @media (max-aspect-ratio:4/5){.ch.l{left:36%}.ch.r{left:64%}}
-.ch[data-id=amun]{height:127%;bottom:-9%}
-.ch[data-id=khon]{height:102%;bottom:-4.6%}
-.ch[data-id=imh]{height:132%;bottom:-26%}
 .ch.in{animation:rise .6s ease both}
 @keyframes rise{from{opacity:0;transform:translate(-50%,24px)}}
 .ch.dim{filter:brightness(.55) saturate(.75) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
@@ -164,8 +161,8 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 <style>
 #title{z-index:10;padding:0;overflow:hidden;background:#120a04}
 #title .tbg{position:absolute;inset:0;background:url(img/bg_sanctuary.webp) center/cover;filter:brightness(.42) sepia(.35)}
-#title .tsp{position:absolute;bottom:0;height:86%;filter:drop-shadow(0 10px 40px rgba(0,0,0,.7))}
-#title .tsp.a{left:max(-4%,calc(50% - 640px))}#title .tsp.b{right:max(-12%,calc(50% - 720px));height:119%;bottom:-11%}
+#title .tsp{position:absolute;bottom:0;height:92%;filter:drop-shadow(0 10px 40px rgba(0,0,0,.7))}
+#title .tsp.a{left:max(-4%,calc(50% - 640px))}#title .tsp.b{right:max(-4%,calc(50% - 640px));height:92%}
 #title .in{position:relative;text-align:center;max-width:560px;width:100%;padding:20px;background:radial-gradient(closest-side,rgba(18,10,4,.82),rgba(18,10,4,0))}
 #title h1{margin:0;font:400 clamp(44px,7vw,80px)/1.02 var(--sc);color:var(--gold2);text-shadow:0 2px 24px rgba(0,0,0,.8)}
 #title .sub{font-style:italic;font-size:clamp(17px,2vw,20px);color:#e0cfa4;margin:10px 0 20px}
@@ -182,8 +179,8 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
  #title .half{position:absolute;inset:0;overflow:hidden}
  #title .half img{position:absolute;max-width:none}
  #title .half.a{z-index:2}#title .half.b{z-index:1}
- #title .half.a img{height:80vh;width:auto;left:calc(15vw - 20.25vh);top:20vh;filter:drop-shadow(0 0 30px rgba(0,0,0,.8))}
- #title .half.b img{height:111vh;width:auto;left:calc(84vw - 30.7vh);top:-1vh;filter:brightness(.92)}
+ #title .half.a img{height:84vh;width:auto;left:calc(18vw - 22vh);top:16vh;filter:drop-shadow(0 0 30px rgba(0,0,0,.8))}
+ #title .half.b img{height:84vh;width:auto;left:calc(82vw - 20.2vh);top:15vh;filter:brightness(.92)}
  #title .seam{display:none}
  #title .split::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(transparent 55%,rgba(14,8,3,.8) 70%,#0e0803 85%)}
  #title .in{background:none;padding:0 20px max(36px,env(safe-area-inset-bottom))}
@@ -215,7 +212,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 </style>
 <div id="intro">
   <div class="ibg"></div>
-  <img class="igod" src="img/amun.webp" alt="">
+  <img class="igod" src="img/p_amun.webp" alt="">
   <div class="vig"></div>
   <div class="ln" id="iln"></div>
   <div class="fl" id="ifl"></div>
@@ -224,9 +221,9 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 
 <div id="title" class="ov">
   <div class="tbg"></div>
-  <img class="tsp a" src="img/satmut.webp" alt="">
-  <img class="tsp b" src="img/amun.webp" alt="">
-  <div class="split"><div class="half a"><img src="img/satmut.webp" alt=""></div><div class="half b"><img src="img/amun.webp" alt=""></div><i class="seam"></i></div>
+  <img class="tsp a" src="img/p_satmut.webp" alt="">
+  <img class="tsp b" src="img/p_amun.webp" alt="">
+  <div class="split"><div class="half a"><img src="img/p_satmut.webp" alt=""></div><div class="half b"><img src="img/p_amun.webp" alt=""></div><i class="seam"></i></div>
   <div class="in">
     <h1>Сокрытое солнце</h1>
     <div class="sub">Серия первая. Утро после</div>
@@ -269,7 +266,7 @@ const $=s=>document.querySelector(s);
 /* ---------- ассеты ---------- */
 const SPK={'Хонсумес':'khon','Имхотеп':'imh','Младшая жрица':'nov'};
 const BGS=['ritual','chamber','sanctuary','corridor','pier'],SPR=['khon','imh','nov','amun','satmut'];
-[...BGS.map(n=>`img/bg_${n}.webp`),...SPR.map(n=>`img/${n}.webp`)].forEach(s=>{const i=new Image();i.src=s});
+[...BGS.map(n=>`img/bg_${n}.webp`),...SPR.map(n=>`img/p_${n}.webp`)].forEach(s=>{const i=new Image();i.src=s});
 
 
 /* ---------- звук (Web Audio, синтез) ---------- */
@@ -544,7 +541,7 @@ let G=fresh(),typing=null,full='',wait=null,auto=false,autoT=null,timerT=null,mo
 const box=$('#box'),nm=$('#nm'),tx=$('#tx'),more=$('#more'),stage=$('#stage');
 
 function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bg_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
-function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/${id}.webp" alt=""></div>`).join('')}
+function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/p_${id}.webp" alt=""></div>`).join('')}
 let lastSpk=null;
 function dim(id){document.querySelectorAll('.ch').forEach(e=>{e.classList.toggle('dim',!!id&&e.dataset.id!==id&&!e.classList.contains('god'));if(id&&e.dataset.id===id&&id!==lastSpk){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}});lastSpk=id}
 function fx(k){
