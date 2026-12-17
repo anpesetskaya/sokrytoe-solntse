@@ -251,7 +251,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 .lg{font-size:19px;padding:8px 0;border-bottom:1px solid rgba(42,26,12,.15)}
 .lg b{font-family:var(--sc);color:var(--lapis)}
 .lg.th{font-style:italic;color:#6a2a14}
-.lg.ch{color:var(--carn);font-weight:700}
+.lg.lgc{color:var(--carn);font-weight:700}
 .slot{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(42,26,12,.15);flex-wrap:wrap}
 .slot .i{flex:1 1 220px}
 .slot .i small{display:block;color:#6b5636}
@@ -423,13 +423,12 @@ const S=[
  T('Храм Хонсу не спал. В малом зале, где стены помнили больше заклинаний, чем молитв, дымились жаровни с кифи.'),
  T('На циновке бился человек. Тело выгибалось так, как не выгибается живое, а изо рта шёл чужой хрип — низкий, будто под полом ворочался камень.'),
  {show:'pos',at:'l'},
- {show:'khon',at:'r'},
+ {show:'khon',at:'r',e:'worried'},
  N('Хонсумес','Именем Хонсу, Странника, что пересекает ночь в лунной ладье, — выйди.'),
  N('Одержимый','Ты... не слышишь? Он... кричит...'),
  T('Хонсумес не дрогнул. Он видел духов, которые лгали, угрожали, умоляли. Этот — прислушивался. К чему-то за стенами.'),
  N('Хонсумес','Выйди из плоти, что тебе не принадлежит. Луна видит тебя. Тот уже записал твоё имя.'),
  N('Одержимый','Солнце... солнце упало.'),
- {em:['khon','worried']},
  {fx:'shake'},
  {cg:'ritual'},
  T('Пол ушёл из-под ног. Жаровни качнулись, угли рассыпались по известняку. С потолка посыпалась пыль — тонкая, как мука.'),
@@ -628,7 +627,7 @@ window.__st=()=>G;
 let G=fresh(),typing=null,full='',wait=null,auto=false,autoT=null,timerT=null,mode='title';
 const box=$('#box'),nm=$('#nm'),tx=$('#tx'),more=$('#more'),stage=$('#stage');
 
-function setCg(n){const e=$('#cg');if(n){e.innerHTML=`<img src="img/cg_${n}.webp" alt="" style="object-position:${({ritual:'48% 50%',statue:'74% 50%',final:'50% 50%'})[n]||'50% 50%'}">`;void e.offsetWidth;e.classList.add('on')}else{e.classList.remove('on')}}
+function setCg(n){const e=$('#cg');if(n){e.innerHTML=`<picture><source media="(max-aspect-ratio:4/5)" srcset="img/cg_${n}_v.webp"><img src="img/cg_${n}.webp" alt="" style="object-position:${({ritual:'48% 50%',statue:'74% 50%',final:'50% 50%'})[n]||'50% 50%'}"></picture>`;void e.offsetWidth;e.classList.add('on')}else{e.classList.remove('on')}}
 function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bgr_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
 function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/p_${id}${G.em&&G.em[id]?'_'+G.em[id]:''}.webp" alt=""></div>`).join('')}
 let lastSpk=null;
@@ -771,7 +770,7 @@ function slots(canSave){
  $('#saveOv').classList.remove('hid');
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#bLog').onclick=e=>{e.stopPropagation();AU.sfx('tick');$('#logBody').innerHTML=G.log.map(l=>l.ch?`<div class="lg ch">${esc(l.t)}</div>`:`<div class="lg${l.th?' th':''}">${l.n?`<b>${esc(l.n)}:</b> `:''}${esc(l.t)}</div>`).join('')||'<p>Пока пусто.</p>';$('#logOv').classList.remove('hid');const b=$('#logBody');b.scrollTop=b.scrollHeight};
+$('#bLog').onclick=e=>{e.stopPropagation();AU.sfx('tick');$('#logBody').innerHTML=G.log.map(l=>l.ch?`<div class="lg lgc">${esc(l.t)}</div>`:`<div class="lg${l.th?' th':''}">${l.n?`<b>${esc(l.n)}:</b> `:''}${esc(l.t)}</div>`).join('')||'<p>Пока пусто.</p>';$('#logOv').classList.remove('hid');const b=$('#logBody');b.scrollTop=b.scrollHeight};
 $('#bAuto').onclick=e=>{e.stopPropagation();auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto);if(auto&&wait==='text'&&!typing)doneType()};
 $('#bSave').onclick=e=>{e.stopPropagation();AU.sfx('tick');slots(true)};
 $('#bSnd').setAttribute('aria-pressed',AU.on);$('#bSnd').onclick=e=>{e.stopPropagation();AU.init();AU.setOn(!AU.on);e.currentTarget.setAttribute('aria-pressed',AU.on);AU.sfx('tick')};
@@ -810,6 +809,17 @@ hot?.ready?hot.ready(boot):boot(hot?.data??{});
 #card .band,#title .band{height:18px;background:url(img/ui_frieze.webp) center/auto 100% repeat-x}
 .panel::before{height:16px;background:url(img/ui_frieze.webp) left center/auto 100% repeat-x}
 @media (max-height:500px),(max-width:420px){#box::before{height:12px}}
+</style>
+<style id="stagefix">
+@media (max-aspect-ratio:4/5){#cg img{object-position:50% 40% !important}}
+#nm::after{display:none}
+.ch.dim{filter:brightness(.78) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
+.ch{z-index:2}.ch.dim{z-index:1}
+.ch[data-id="pos"] img{transform:scaleX(-1)}
+@media (max-aspect-ratio:4/5){
+ .ch.l{left:24%}.ch.r{left:76%}
+ .ch.dim{transform:translateX(-50%) scale(.9);transform-origin:50% 100%}
+}
 </style>
 </body>
 </html>
