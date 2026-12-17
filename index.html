@@ -629,9 +629,25 @@ const box=$('#box'),nm=$('#nm'),tx=$('#tx'),more=$('#more'),stage=$('#stage');
 
 function setCg(n){const e=$('#cg');if(n){e.innerHTML=`<picture><source media="(max-aspect-ratio:4/5)" srcset="img/cg_${n}_v.webp"><img src="img/cg_${n}.webp" alt="" style="object-position:${({ritual:'48% 50%',statue:'74% 50%',final:'50% 50%'})[n]||'50% 50%'}"></picture>`;void e.offsetWidth;e.classList.add('on')}else{e.classList.remove('on')}}
 function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bgr_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
-function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/p_${id}${G.em&&G.em[id]?'_'+G.em[id]:''}.webp" alt=""></div>`).join('')}
 let lastSpk=null;
-function dim(id){document.querySelectorAll('.ch').forEach(e=>{e.classList.toggle('dim',!!id&&e.dataset.id!==id&&!e.classList.contains('god'));if(id&&e.dataset.id===id&&id!==lastSpk){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}});lastSpk=id}
+function sprSrc(id){return `img/p_${id}${G.em&&G.em[id]?'_'+G.em[id]:''}.webp`}
+function renderChars(newId){
+ const box=$('#chars'),have={};
+ box.querySelectorAll('.ch').forEach(e=>{have[e.dataset.id]=e});
+ for(const id in have){if(!(id in G.ch)){const e=have[id];if(e.classList.contains('out'))continue;e.classList.add('out');setTimeout(()=>e.remove(),400)}}
+ for(const [id,at] of Object.entries(G.ch)){
+  const src=sprSrc(id);
+  let e=have[id];
+  if(!e||e.classList.contains('out')){
+   if(e)e.remove();
+   e=document.createElement('div');e.dataset.id=id;e.innerHTML=`<img alt="" src="${src}">`;
+   e.className=`ch ${at}${id==='amun'?' god':''}${id===newId?' in':''}`;box.appendChild(e);continue}
+  e.classList.remove('l','c','r');e.classList.add(at);
+  const im=e.querySelector('img');if(!im.src.endsWith(src))im.src=src;
+ }
+ if(lastSpk)dim(lastSpk,1);
+}
+function dim(id){const els=[...document.querySelectorAll('#chars .ch:not(.out)')];const on=!!id&&els.some(e=>e.dataset.id===id);els.forEach(e=>{e.classList.toggle('dim',on&&e.dataset.id!==id&&!e.classList.contains('god'))});lastSpk=id}
 function fx(k){
  AU.sfx({shake:'quake',heart:'heart',goldf:'shimmer',blood:'drip',ring:'ring',flash:'shimmer'}[k]);
  if(k==='shake'){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');setTimeout(()=>box.classList.remove('shake'),950)}
@@ -659,7 +675,7 @@ function run(){
   if(c.fx){fx(c.fx);continue}
   if(c.sfx){AU.sfx(c.sfx);continue}
   if(c.go){G.i=LBL[c.go];continue}
-  if(c.swap){const [a,b]=c.swap,p=G.ch[a];if(b==='amun'&&!load.quiet){AU.sfx('ring');let n=0;const iv=setInterval(()=>{const cur=n%2?a:b;G.ch={[cur]:p};renderChars();document.querySelector('.ch')?.classList.add('glitch');if(++n>9){clearInterval(iv);G.ch={[b]:p};renderChars(b);fx('flash');AU.sfx('boom')}},110)}else{delete G.ch[a];G.ch[b]=p;renderChars(b)}continue}
+  if(c.swap){const [a,b]=c.swap,p=G.ch[a];const sa=sprSrc(a),sb=sprSrc(b);delete G.ch[a];G.ch[b]=p;const e=document.querySelector(`#chars .ch[data-id="${a}"]`);if(e&&!load.quiet){AU.sfx('ring');const im=e.querySelector('img');e.classList.add('glitch');let n=0;const iv=setInterval(()=>{im.src=n%2?sa:sb;if(++n>9){clearInterval(iv);e.dataset.id=b;e.classList.remove('glitch');if(b==='amun')e.classList.add('god');im.src=sb;fx('flash');AU.sfx('boom')}},110)}else renderChars(b);continue}
   if(c.title){box.classList.add('hid');const k=$('#card');k.querySelector('.num').textContent=c.title;k.querySelector('h2').textContent=c.h;k.querySelector('p').textContent=c.p;k.querySelectorAll('.band').forEach(b=>{b.style.animation='none';void b.offsetWidth;b.style.animation=''});k.classList.remove('hid');AU.sfx('whoosh');AU.sfx('gong');wait='card';return}
   if(c.ch){choice(c);return}
   if(c.big){box.classList.add('hid');$('#big p').textContent=c.big;$('#big').classList.remove('hid');G.log.push({n:'Сатмут',t:c.big});AU.sfx('boom');AU.sfx('sting');AU.amb(null);wait='big';return}
@@ -811,15 +827,27 @@ hot?.ready?hot.ready(boot):boot(hot?.data??{});
 @media (max-height:500px),(max-width:420px){#box::before{height:12px}}
 </style>
 <style id="stagefix">
+#cg{z-index:6}
 @media (max-aspect-ratio:4/5){#cg img{object-position:50% 40% !important}}
 #nm::after{display:none}
 .ch.dim{filter:brightness(.78) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
 .ch{z-index:2}.ch.dim{z-index:1}
-.ch[data-id="pos"] img{transform:scaleX(-1)}
 @media (max-aspect-ratio:4/5){
  .ch.l{left:24%}.ch.r{left:76%}
  .ch.dim{transform:translateX(-50%) scale(.9);transform-origin:50% 100%}
 }
+</style>
+<style id="slots">
+/* fixed slot system: characters never move or resize between lines */
+#chars .ch{transform:translateX(-50%)!important;transition:filter .3s ease,opacity .35s ease!important;animation:none!important}
+#chars .ch img{animation:none!important;transform:none!important}
+#chars .ch.in{animation:chIn .35s ease both!important}
+#chars .ch.out{opacity:0}
+@keyframes chIn{from{opacity:0}}
+#chars .ch.glitch img{animation:gl .09s steps(2) infinite!important}
+#chars .ch.l{left:26%}#chars .ch.c{left:50%}#chars .ch.r{left:74%}
+#chars .ch.dim{filter:brightness(.74) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
+@media (max-aspect-ratio:4/5){#chars .ch.l{left:25%}#chars .ch.r{left:75%}#chars .ch.c{left:50%}}
 </style>
 </body>
 </html>
