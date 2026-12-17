@@ -62,6 +62,11 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @keyframes gl{0%{transform:translate(-6px,0) skewX(4deg);filter:drop-shadow(6px 0 0 rgba(255,0,60,.7)) drop-shadow(-6px 0 0 rgba(0,220,255,.6))}100%{transform:translate(5px,2px) skewX(-3deg);filter:drop-shadow(-5px 0 0 rgba(255,0,60,.7)) drop-shadow(5px 0 0 rgba(0,220,255,.6))}}
 #stage.ringing .ch img{filter:drop-shadow(4px 0 0 rgba(255,0,60,.55)) drop-shadow(-4px 0 0 rgba(0,220,255,.5)) blur(.6px)}
 #box.shake{animation:shake .9s linear}
+#cg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.1s ease;background:#000}
+#cg.on{opacity:1}
+#cg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cgkb 18s ease-out both}
+@keyframes cgkb{from{transform:scale(1.08)}to{transform:scale(1)}}
+#cg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px 30px rgba(0,0,0,.7)}
 #drops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #drops i{position:absolute;top:-40px;width:7px;height:26px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:linear-gradient(#5a0000,#b10d0d);box-shadow:0 0 6px rgba(120,0,0,.6);animation:drop 1.6s cubic-bezier(.5,0,.9,.6) forwards}
 @keyframes drop{to{transform:translateY(110vh) scaleY(1.6)}}
@@ -75,6 +80,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
   <div id="bg"></div>
   <canvas id="pt"></canvas>
   <div id="chars"></div>
+  <div id="cg"></div>
   <div id="drops"></div>
   <div id="fx"></div>
 </div>
@@ -160,7 +166,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 
 <style>
 #title{z-index:10;padding:0;overflow:hidden;background:#120a04}
-#title .tbg{position:absolute;inset:0;background:url(img/bg_sanctuary.webp) center/cover;filter:brightness(.42) sepia(.35)}
+#title .tbg{position:absolute;inset:0;background:url(img/bgr_sanctuary.webp) center/cover;filter:brightness(.42) sepia(.35)}
 #title .tsp{position:absolute;bottom:0;height:92%;filter:drop-shadow(0 10px 40px rgba(0,0,0,.7))}
 #title .tsp.a{left:max(-4%,calc(50% - 640px))}#title .tsp.b{right:max(-4%,calc(50% - 640px));height:92%}
 #title .in{position:relative;text-align:center;max-width:560px;width:100%;padding:20px;background:radial-gradient(closest-side,rgba(18,10,4,.82),rgba(18,10,4,0))}
@@ -189,7 +195,7 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 <style>
 #intro{position:fixed;inset:0;z-index:11;background:#000;overflow:hidden;display:none}
 #intro.on{display:block}
-#intro .ibg{position:absolute;inset:-4%;background:url(img/bg_sanctuary.webp) 50% 45%/cover;opacity:0;transform:scale(1);transition:opacity 3s,filter 1.2s}
+#intro .ibg{position:absolute;inset:-4%;background:url(img/bgr_sanctuary.webp) 50% 45%/cover;opacity:0;transform:scale(1);transition:opacity 3s,filter 1.2s}
 #intro.p1 .ibg{opacity:.55;animation:kb 26s linear forwards}
 @keyframes kb{to{transform:scale(1.55)}}
 #intro.p3 .ibg{filter:sepia(1) saturate(4) hue-rotate(-35deg) brightness(.45)}
@@ -323,9 +329,9 @@ body{font-size:19px}
 const $=s=>document.querySelector(s);
 
 /* ---------- ассеты ---------- */
-const SPK={'Хонсумес':'khon','Имхотеп':'imh','Младшая жрица':'nov'};
-const BGS=['ritual','chamber','sanctuary','corridor','pier'],SPR=['khon','imh','nov','amun','satmut'];
-[...BGS.map(n=>`img/bg_${n}.webp`),...SPR.map(n=>`img/p_${n}.webp`)].forEach(s=>{const i=new Image();i.src=s});
+const SPK={'Хонсумес':'khon','Имхотеп':'imh','Младшая жрица':'nov','Одержимый':'pos','Жрец':'pri','Сатмут':'satmut'};
+const BGS=['ritual','chamber','sanctuary','corridor','pier'],SPR=['khon','khon_worried','khon_pain','imh','imh_curious','imh_serious','nov','nov_scared','amun','amun_cold','satmut','satmut_shock','satmut_cold','pos','pri'],CGS=['ritual','statue','final'];
+['img/ui_stone.webp','img/ui_frieze.webp',...BGS.map(n=>`img/bgr_${n}.webp`),...CGS.map(n=>`img/cg_${n}.webp`),...SPR.map(n=>`img/p_${n}.webp`)].forEach(s=>{const i=new Image();i.src=s});
 
 
 /* ---------- звук (Web Audio, синтез) ---------- */
@@ -416,18 +422,24 @@ const S=[
  {title:'Сцена I',h:'Сорванный ритуал',p:'Ночь. Храм Хонсу в Карнаке.'},
  T('Храм Хонсу не спал. В малом зале, где стены помнили больше заклинаний, чем молитв, дымились жаровни с кифи.'),
  T('На циновке бился человек. Тело выгибалось так, как не выгибается живое, а изо рта шёл чужой хрип — низкий, будто под полом ворочался камень.'),
+ {show:'pos',at:'l'},
  {show:'khon',at:'r'},
  N('Хонсумес','Именем Хонсу, Странника, что пересекает ночь в лунной ладье, — выйди.'),
  N('Одержимый','Ты... не слышишь? Он... кричит...'),
  T('Хонсумес не дрогнул. Он видел духов, которые лгали, угрожали, умоляли. Этот — прислушивался. К чему-то за стенами.'),
  N('Хонсумес','Выйди из плоти, что тебе не принадлежит. Луна видит тебя. Тот уже записал твоё имя.'),
  N('Одержимый','Солнце... солнце упало.'),
+ {em:['khon','worried']},
  {fx:'shake'},
+ {cg:'ritual'},
  T('Пол ушёл из-под ног. Жаровни качнулись, угли рассыпались по известняку. С потолка посыпалась пыль — тонкая, как мука.'),
  N('Хонсумес','Держите его! Не дайте разорвать круг!'),
  T('Его повело в сторону. Колено ударилось о камень. Одержимый обмяк, будто кто-то перерезал нити, — дух ушёл. Но не туда, куда его гнали.'),
  {fx:'blood'},
  T('В тишине что-то тёплое коснулось губ жреца. Хонсумес провёл пальцами — на них темнела кровь.'),
+ {cg:null},
+ {hide:'pos'},
+ {em:['khon','pain']},
  N('Хонсумес','Господин мой Хонсу... чем я прогневал тебя?'),
  T('Ответа не было. Только со стороны великого храма Амона выли храмовые собаки.'),
  {hide:'all'},
@@ -436,6 +448,7 @@ const S=[
  {title:'Сцена II',h:'Пробуждение',p:'Утро. Покои будущей супруги бога.'},
  {show:'nov',at:'r'},
  N('Младшая жрица','Госпожа! Госпожа Сатмут, проснитесь! Ладья Ра уже над восточными горами!'),
+ {show:'satmut',at:'l'},
  T('Сатмут открыла глаза — и тут же пожалела об этом. Свет из узких окон под потолком резал, как бронзовый нож.'),
  H('«Почему так холодно? Ведь утро...»'),
  {sfx:'retch'},
@@ -446,9 +459,10 @@ const S=[
   {t:'«Нет! Никого не зови».',go:'a2',set:{sus:1},note:'Жрица запомнила вашу резкость'},
   {t:'«Ночью... ты что-нибудь слышала?»',go:'a3',set:{sus:1}}]},
  {L:'a1'},N('Младшая жрица','Как скажете, госпожа. Я принесу воды с мятой.'),{go:'a4'},
- {L:'a2'},T('Девочка отшатнулась, будто её ударили. Она смотрела на госпожу чуть дольше, чем следовало.'),N('Младшая жрица','Как... как прикажете.'),{go:'a4'},
- {L:'a3'},N('Младшая жрица','Земля тряслась, госпожа! Лампы попадали, у кухни треснула стена. Старшие жрецы говорят — Геб ворочался во сне. А вы разве не проснулись?'),H('«Не проснулась. Потому что не спала».'),
+{L:'a2'},{em:['nov','scared']},T('Девочка отшатнулась, будто её ударили. Она смотрела на госпожу чуть дольше, чем следовало.'),N('Младшая жрица','Как... как прикажете.'),{go:'a4'},
+{L:'a3'},{em:['nov','scared']},N('Младшая жрица','Земля тряслась, госпожа! Лампы попадали, у кухни треснула стена. Старшие жрецы говорят — Геб ворочался во сне. А вы разве не проснулись?'),H('«Не проснулась. Потому что не спала».'),
  {L:'a4'},
+ {em:['nov',null]},
  T('Руки. Сатмут посмотрела на ладони. Они блестели — скользкие, будто всю ночь она плавала в бычьем жире. Она вытерла их о лён, но ощущение не ушло. Оно было под кожей.'),
  H('«Вытереть. Ещё. Ещё раз».'),
  T('Рот наполнялся слюной, и её хотелось сплёвывать снова и снова, словно на языке остался чужой вкус.'),
@@ -461,16 +475,19 @@ const S=[
  {L:'m1'},
  {fx:'goldf'},
  T('Золото было тёплым. Статуи не бывают тёплыми. Под её пальцами что-то билось — медленно, тяжело, как сердце быка на жертвеннике. А потом перестало.'),
+ {em:['satmut','shock']},
  H('«Это не сон. Это сделала я».'),
  {go:'m3'},
  {L:'m2'},H('«Не сейчас. Не думать. Служба».'),
  {L:'m3'},
+ {em:['satmut',null]},
  N('Младшая жрица','Госпожа, вас ждут. Без вас не начнут облачение бога.'),
  T('Сатмут поднялась. Ноги держали. Сегодня ей нужно было только одно — чтобы никто ничего не заметил.'),
  {hide:'all'},
 
  {bg:'sanctuary'},
  {title:'Сцена III',h:'Утренняя служба',p:'Святилище Амона-Ра.'},
+ {show:'pri',at:'c'},
  T('Жрецы пели. Голоса поднимались к потолку, где нарисованные звёзды никогда не гасли. Всё было как всегда. Как сотни утр до этого.'),
  {sfx:'tick'},
  T('Сломали глиняную печать, развязали шнур. Створки наоса разошлись. Внутри, в полумраке, сидел Амон-Ра — золотой, неподвижный, в короне из двух высоких перьев.'),
@@ -488,6 +505,7 @@ const S=[
  {L:'b3'},T('Она отступила. Старый жрец-уаб повернул голову — на миг, не больше. Потом снова запел.'),
  {L:'b4'},
  {hide:'all'},
+ {cg:'statue'},
  T('Настал её черёд. Будущая супруга бога облачает его в новый лён — так было заведено с тех пор, как она себя помнила.'),
  T('Сатмут сняла со статуи вчерашнюю ткань. Под пальцами было золото. Холодное. Правильное.'),
  {sfx:'linen'},
@@ -504,17 +522,21 @@ const S=[
  T('Лён тихо треснул. Звук был крошечным — но в паузе между строфами его услышали все. Сатмут быстро заправила порванный край в складку, словно так и задумано.'),
  {L:'c1'},
  T('Она разжала пальцы. Расправила складку. Поклонилась. Жрецы пели дальше.'),
+ {cg:null},
+ {show:'satmut',at:'c',e:'cold'},
  H('«Никто. Ничего. Не заметил».'),
+ {hide:'all'},
 
  {bg:'corridor'},
  {title:'Сцена IV',h:'Бальзамировщик',p:'Колонный зал храма Амона.'},
  T('После службы Сатмут почти бежала. Колонны-папирусы тянулись по обе стороны, и полосы света лежали на полу, как прутья клетки.'),
  {show:'imh',at:'r'},
  N('Имхотеп','Будущая супруга бога торопится. Обычно ты ходишь медленно — будто несёшь в себе что-то хрупкое.'),
- T('Он стоял в тени колонны так тихо, что она заметила его, лишь когда прозвучал голос. Высокий, бритоголовый, с пятнами смолы на пальцах. От него пахло миррой и кедровым маслом. И чем-то сладковатым, о чём не хотелось думать.'),
+ T('Он стоял в тени колонны так тихо, что она заметила его, лишь когда прозвучал голос. Высокий, бледный, чёрные пряди падают на глаза, на пальцах — пятна смолы. От него пахло миррой и кедровым маслом. И чем-то сладковатым, о чём не хотелось думать.'),
  T('Имхотеп. Жрец-бальзамировщик Анубиса. Тот, кто чаще говорит с мёртвыми, чем с живыми.'),
  {n:'Сатмут',t:'Служба была долгой, жрец. Я устала.'},
  N('Имхотеп','Устала. После службы ты всегда выходишь умиротворённой. Счастливой — как невеста, увидевшая жениха. А сегодня...'),
+ {em:['imh','curious']},
  T('Он шагнул ближе — на шаг ближе, чем дозволяет этикет, — и чуть наклонил голову. Так рассматривают тело на ложе: внимательно и без смущения.'),
  N('Имхотеп','Сегодня ты похожа на тех, кого приносят ко мне. Бледная. И руки холодные, я уверен.'),
  {ch:[
@@ -525,6 +547,7 @@ const S=[
  {L:'d2'},T('Его пальцы сомкнулись на её запястье — сухие, горячие, неожиданно бережные. Он держал дольше, чем нужно, чтобы сосчитать удары сердца.'),N('Имхотеп','Как у покойницы. И всё же сердце бьётся. Быстро. Слишком быстро для той, кому нечего скрывать.'),{go:'d4'},
  {L:'d3'},N('Имхотеп','Мёртвые не меняются, госпожа. А ты сегодня изменилась. Это любопытнее.'),
  {L:'d4'},
+ {em:['imh','serious']},
  N('Имхотеп','Скажи-ка... с богом ничего не случилось? Ночью земля дрожала. Говорят, так бывает, когда боги ссорятся.'),
  {fx:'heart'},
  T('Внутри поднялась волна ужаса — холодная, как нильская вода в месяц половодья. По спине скатилась капля пота.'),
@@ -536,6 +559,7 @@ const S=[
  {L:'e2'},N('Имхотеп','Над богами не смеются, госпожа. С ними шутят. Мой бог, например, ценит хорошую шутку — у него их полный зал.'),{go:'e4'},
  {L:'e3'},T('Тишина растянулась. Имхотеп ждал — терпеливо, как ждут, пока натрон вытянет из тела влагу.'),
  {L:'e4'},
+ {em:['imh',null]},
  {show:'khon',at:'l'},
  {sfx:'steps'},
  N('Хонсумес','Сатмут! Вот ты где.'),
@@ -569,6 +593,7 @@ const S=[
  N('Хонсумес','Когда тебя посвятят, ты станешь супругой бога, и я уже не смогу... То есть я хотел, чтобы ты знала, что я...'),
  T('Он смешно наморщил лоб — как в детстве, когда не мог вспомнить знак в свитке. Сатмут улыбнулась. Впервые за это утро.'),
  {fx:'blood'},
+ {em:['khon','worried']},
  T('А потом увидела каплю. Тёмную. Она медленно скатилась из носа Хонсумеса к губе.'),
  {n:'Сатмут',t:'У тебя кровь.'},
  N('Хонсумес','А? Пустяки. Жара.'),
@@ -578,6 +603,7 @@ const S=[
  {L:'g2'},T('Она коснулась его лица. Кровь осталась на пальцах — тёплая, липкая. Скользкая. Как этим утром были её руки.'),H('«Вытереть. Ещё. Ещё раз».'),{go:'g3'},
  {L:'g1'},T('Хонсумес вздохнул. Сестру он никогда не умел обманывать.'),
  {L:'g3'},
+ {em:['khon','pain']},
  N('Хонсумес','Ночью я изгонял духа из одного человека. Всё шло хорошо — и вдруг земля затряслась. Ритуал сорвался. И кровь пошла. С тех пор нет-нет, да и...'),
  N('Хонсумес','Знаешь, что сказал дух перед тем, как всё началось? «Солнце упало». Я думаю... может, Хонсу недоволен мной.'),
  {sfx:'drip'},
@@ -587,20 +613,24 @@ const S=[
  {fx:'ring'},
  T('В ушах зазвенело — тонко, как систр. Перед глазами мелькнуло золото. Сатмут моргнула. Тряхнула головой. Ещё раз.'),
  {fx:'grim'},
+ {em:['amun','cold']},
  {swap:['khon','amun']},
  T('Она подняла взгляд на брата. Но перед ней было другое лицо.'),
+ {cg:'final'},
  {big:'«Я ведь убила тебя».'},
  {end:1}
 ];
 const LBL={};S.forEach((c,i)=>{if(c.L)LBL[c.L]=i});
 
 /* ---------- движок ---------- */
-const fresh=()=>({i:0,cur:0,bg:null,ch:{},f:{sus:0,imh:0,khon:0,mem:0},gems:15,log:[],grim:0});
+const fresh=()=>({i:0,cur:0,bg:null,ch:{},em:{},cg:null,f:{sus:0,imh:0,khon:0,mem:0},gems:15,log:[],grim:0});
+window.__st=()=>G;
 let G=fresh(),typing=null,full='',wait=null,auto=false,autoT=null,timerT=null,mode='title';
 const box=$('#box'),nm=$('#nm'),tx=$('#tx'),more=$('#more'),stage=$('#stage');
 
-function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bg_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
-function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/p_${id}.webp" alt=""></div>`).join('')}
+function setCg(n){const e=$('#cg');if(n){e.innerHTML=`<img src="img/cg_${n}.webp" alt="" style="object-position:${({ritual:'48% 50%',statue:'74% 50%',final:'50% 50%'})[n]||'50% 50%'}">`;void e.offsetWidth;e.classList.add('on')}else{e.classList.remove('on')}}
+function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bgr_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
+function renderChars(newId){$('#chars').innerHTML=Object.entries(G.ch).map(([id,at])=>`<div class="ch ${at}${id===newId?' in':''}${id==='amun'?' god':''}" data-id="${id}"><img src="img/p_${id}${G.em&&G.em[id]?'_'+G.em[id]:''}.webp" alt=""></div>`).join('')}
 let lastSpk=null;
 function dim(id){document.querySelectorAll('.ch').forEach(e=>{e.classList.toggle('dim',!!id&&e.dataset.id!==id&&!e.classList.contains('god'));if(id&&e.dataset.id===id&&id!==lastSpk){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}});lastSpk=id}
 function fx(k){
@@ -623,7 +653,9 @@ function run(){
   const c=S[G.i];G.cur=G.i;G.i++;
   if(c.L)continue;
   if(c.bg){G.bg=c.bg;setBg(c.bg);continue}
-  if(c.show){G.ch[c.show]=c.at||'c';renderChars(c.show);continue}
+  if(c.show){G.ch[c.show]=c.at||'c';G.em=G.em||{};G.em[c.show]=c.e||null;renderChars(c.show);continue}
+  if(c.em){G.em=G.em||{};G.em[c.em[0]]=c.em[1]||null;renderChars();continue}
+  if('cg' in c){G.cg=c.cg;setCg(c.cg);continue}
   if(c.hide){if(c.hide==='all')G.ch={};else delete G.ch[c.hide];renderChars();continue}
   if(c.fx){fx(c.fx);continue}
   if(c.sfx){AU.sfx(c.sfx);continue}
@@ -723,7 +755,7 @@ function load(d){
  G={...fresh(),...d,i:d.i};mode='game';
  ['#title','#card','#big','#choices','#endOv'].forEach(s=>$(s).classList.add('hid'));
  $('#top').classList.remove('hid');stage.classList.toggle('grim',!!G.grim);
- AU.cur=null;setBg(G.bg);if(G.grim)AU.amb('dread');renderChars();gems();wait=null;run();
+ AU.cur=null;setBg(G.bg);setCg(G.cg);if(G.grim)AU.amb('dread');renderChars();gems();wait=null;run();
 }
 function start(){AU.init();AU.ctx?.resume?.();AU.sfx('tick');$('#title').classList.add('hid');intro(()=>{AU.amb(null);load(fresh())})}
 function home(){mode='title';AU.amb(null);clearTimeout(autoT);clearTimeout(timerT);clearInterval(typing);LS.set('satmut.auto',snap());$('#top').classList.add('hid');box.classList.add('hid');$('#choices').classList.add('hid');$('#card').classList.add('hid');$('#big').classList.add('hid');$('#title').classList.remove('hid');refreshTitle()}
@@ -771,6 +803,13 @@ hot?.ready?hot.ready(boot):boot(hot?.data??{});
 .opt::before{content:"";font:0/0 a;width:10px;height:10px;background:var(--gold2);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 8px rgba(255,210,120,.8)}
 #more{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--gold);right:22px;bottom:12px}
 @media (max-height:500px){#choices{padding-top:64px}}
+</style>
+<style id="tex">
+#box{background:linear-gradient(180deg,rgba(14,9,5,.72),rgba(8,5,3,.86)),url(img/ui_stone.webp) center/cover,#120b06}
+#box::before{height:16px;background:url(img/ui_frieze.webp) left center/auto 100% repeat-x;border-bottom:1px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.6)}
+#card .band,#title .band{height:18px;background:url(img/ui_frieze.webp) center/auto 100% repeat-x}
+.panel::before{height:16px;background:url(img/ui_frieze.webp) left center/auto 100% repeat-x}
+@media (max-height:500px),(max-width:420px){#box::before{height:12px}}
 </style>
 </body>
 </html>
