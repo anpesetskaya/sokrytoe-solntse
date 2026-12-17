@@ -150,14 +150,14 @@ border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px rgba(16,9,4,
 @media (max-aspect-ratio:4/5){
  #title{place-items:end center}
  #title .tsp{display:none}
- #title .split{display:block;position:absolute;inset:0}
- #title .half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
- #title .half.a{left:0}#title .half.b{left:50%}
+ #title .split{display:block;position:absolute;inset:0;z-index:0}
+ #title .half{position:absolute;inset:0;overflow:hidden}
  #title .half img{position:absolute;max-width:none}
- #title .half.a img{width:385vw;left:-125.7vw;top:calc(30vh - 132.9vw);filter:brightness(.9)}
- #title .half.b img{width:540vw;left:-270vw;top:calc(30vh - 294vw);filter:brightness(.95) saturate(1.05)}
- #title .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,var(--gold2) 15%,var(--gold2) 60%,transparent);box-shadow:0 0 14px 2px rgba(255,200,90,.7)}
- #title .split::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(14,8,3,.85) 58%,#0e0803 75%)}
+ #title .half.a{z-index:2}#title .half.b{z-index:1}
+ #title .half.a img{width:154vw;left:-48.3vw;top:calc(30vh - 53.1vw);filter:drop-shadow(0 0 30px rgba(0,0,0,.8))}
+ #title .half.b img{width:216vw;left:-30vw;top:calc(30vh - 117.6vw);filter:brightness(.92)}
+ #title .seam{display:none}
+ #title .split::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(transparent 38%,rgba(14,8,3,.85) 58%,#0e0803 75%)}
  #title .in{background:none;padding:0 20px max(36px,env(safe-area-inset-bottom))}
 }
 </style>
