@@ -330,7 +330,7 @@ const $=s=>document.querySelector(s);
 
 /* ---------- ассеты ---------- */
 const SPK={'Хонсумес':'khon','Имхотеп':'imh','Младшая жрица':'nov','Одержимый':'pos','Жрец':'pri','Сатмут':'satmut'};
-const BGS=['ritual','chamber','sanctuary','corridor','pier'],SPR=['khon','khon_worried','khon_pain','imh','imh_curious','imh_serious','nov','nov_scared','amun','amun_cold','satmut','satmut_shock','satmut_cold','pos','pri'],CGS=['ritual','statue','final'];
+const BGS=['ritual','chamber','sanctuary','corridor','pier'],SPR=['khon','khon_worried','khon_pain','khon_bleed','imh','imh_curious','imh_serious','nov','nov_scared','amun','amun_cold','satmut','satmut_shock','satmut_cold','pos','pri'],CGS=['ritual','statue','final'];
 ['img/ui_stone.webp','img/ui_frieze.webp',...BGS.map(n=>`img/bgr_${n}.webp`),...CGS.map(n=>`img/cg_${n}.webp`),...SPR.map(n=>`img/p_${n}.webp`)].forEach(s=>{const i=new Image();i.src=s});
 
 
@@ -420,6 +420,7 @@ const T=t=>({t}),N=(n,t)=>({n,t}),H=t=>({th:t});
 const S=[
  {bg:'ritual'},
  {title:'Сцена I',h:'Сорванный ритуал',p:'Ночь. Храм Хонсу в Карнаке.'},
+ {mood:'tense'},
  T('Храм Хонсу не спал. В малом зале, где стены помнили больше заклинаний, чем молитв, дымились жаровни с кифи.'),
  T('На циновке бился человек. Тело выгибалось так, как не выгибается живое, а изо рта шёл чужой хрип — низкий, будто под полом ворочался камень.'),
  {show:'pos',at:'l'},
@@ -429,16 +430,17 @@ const S=[
  T('Хонсумес не дрогнул. Он видел духов, которые лгали, угрожали, умоляли. Этот — прислушивался. К чему-то за стенами.'),
  N('Хонсумес','Выйди из плоти, что тебе не принадлежит. Луна видит тебя. Тот уже записал твоё имя.'),
  N('Одержимый','Солнце... солнце упало.'),
+ {mood:'dread'},
  {fx:'shake'},
- {cg:'ritual'},
  T('Пол ушёл из-под ног. Жаровни качнулись, угли рассыпались по известняку. С потолка посыпалась пыль — тонкая, как мука.'),
  N('Хонсумес','Держите его! Не дайте разорвать круг!'),
  T('Его повело в сторону. Колено ударилось о камень. Одержимый обмяк, будто кто-то перерезал нити, — дух ушёл. Но не туда, куда его гнали.'),
+ {cg:'ritual'},
  {fx:'blood'},
  T('В тишине что-то тёплое коснулось губ жреца. Хонсумес провёл пальцами — на них темнела кровь.'),
- {cg:null},
  {hide:'pos'},
  {em:['khon','pain']},
+ {cg:null},
  N('Хонсумес','Господин мой Хонсу... чем я прогневал тебя?'),
  T('Ответа не было. Только со стороны великого храма Амона выли храмовые собаки.'),
  {hide:'all'},
@@ -451,6 +453,8 @@ const S=[
  T('Сатмут открыла глаза — и тут же пожалела об этом. Свет из узких окон под потолком резал, как бронзовый нож.'),
  H('«Почему так холодно? Ведь утро...»'),
  {sfx:'retch'},
+ {mood:'tense'},
+ {em:['satmut','shock']},
  T('Она приподнялась, и желудок скрутило. Девушка едва успела склониться над медной чашей у ложа. Её вырвало — горько, долго, до слёз.'),
  N('Младшая жрица','Госпожа! Позвать жреца-врачевателя?'),
  {ch:[
@@ -462,6 +466,7 @@ const S=[
 {L:'a3'},{em:['nov','scared']},N('Младшая жрица','Земля тряслась, госпожа! Лампы попадали, у кухни треснула стена. Старшие жрецы говорят — Геб ворочался во сне. А вы разве не проснулись?'),H('«Не проснулась. Потому что не спала».'),
  {L:'a4'},
  {em:['nov',null]},
+ {em:['satmut',null]},
  T('Руки. Сатмут посмотрела на ладони. Они блестели — скользкие, будто всю ночь она плавала в бычьем жире. Она вытерла их о лён, но ощущение не ушло. Оно было под кожей.'),
  H('«Вытереть. Ещё. Ещё раз».'),
  T('Рот наполнялся слюной, и её хотелось сплёвывать снова и снова, словно на языке остался чужой вкус.'),
@@ -472,6 +477,7 @@ const S=[
   {t:'Вспомнить, что было во сне',cost:10,go:'m1',set:{mem:1},note:'Воспоминание открыто'},
   {t:'Отогнать мысли — пора на службу',go:'m2'}]},
  {L:'m1'},
+ {mood:'dread'},
  {fx:'goldf'},
  T('Золото было тёплым. Статуи не бывают тёплыми. Под её пальцами что-то билось — медленно, тяжело, как сердце быка на жертвеннике. А потом перестало.'),
  {em:['satmut','shock']},
@@ -480,7 +486,9 @@ const S=[
  {L:'m2'},H('«Не сейчас. Не думать. Служба».'),
  {L:'m3'},
  {em:['satmut',null]},
+ {mood:'tense'},
  N('Младшая жрица','Госпожа, вас ждут. Без вас не начнут облачение бога.'),
+ {mood:null},
  T('Сатмут поднялась. Ноги держали. Сегодня ей нужно было только одно — чтобы никто ничего не заметил.'),
  {hide:'all'},
 
@@ -490,6 +498,7 @@ const S=[
  T('Жрецы пели. Голоса поднимались к потолку, где нарисованные звёзды никогда не гасли. Всё было как всегда. Как сотни утр до этого.'),
  {sfx:'tick'},
  T('Сломали глиняную печать, развязали шнур. Створки наоса разошлись. Внутри, в полумраке, сидел Амон-Ра — золотой, неподвижный, в короне из двух высоких перьев.'),
+ {mood:'tense'},
  H('«Он на месте. Он... на месте?»'),
  N('Жрец','Пробудись в мире, Амон-Ра, Сокрытый, чьё имя неведомо! Пробудись в мире!'),
  T('Его прославляли. Ему пели. Так, будто ничего не произошло.'),
@@ -504,12 +513,14 @@ const S=[
  {L:'b3'},T('Она отступила. Старый жрец-уаб повернул голову — на миг, не больше. Потом снова запел.'),
  {L:'b4'},
  {hide:'all'},
- {cg:'statue'},
+ {show:'satmut',at:'c'},
  T('Настал её черёд. Будущая супруга бога облачает его в новый лён — так было заведено с тех пор, как она себя помнила.'),
  T('Сатмут сняла со статуи вчерашнюю ткань. Под пальцами было золото. Холодное. Правильное.'),
  {sfx:'linen'},
+ {cg:'statue'},
  T('Она развернула новую ткань — белую, тончайшую, «сотканную из света» — и обернула ею плечи бога.'),
  T('Пальцы сжали лён. Слишком сильно. Ткань натянулась на золотой шее.'),
+ {mood:'dread'},
  {fx:'heart'},
  H('«Сильнее».'),
  H('«Ещё сильнее. Как тогда...»'),
@@ -522,7 +533,8 @@ const S=[
  {L:'c1'},
  T('Она разжала пальцы. Расправила складку. Поклонилась. Жрецы пели дальше.'),
  {cg:null},
- {show:'satmut',at:'c',e:'cold'},
+ {mood:'tense'},
+ {em:['satmut','cold']},
  H('«Никто. Ничего. Не заметил».'),
  {hide:'all'},
 
@@ -537,6 +549,7 @@ const S=[
  N('Имхотеп','Устала. После службы ты всегда выходишь умиротворённой. Счастливой — как невеста, увидевшая жениха. А сегодня...'),
  {em:['imh','curious']},
  T('Он шагнул ближе — на шаг ближе, чем дозволяет этикет, — и чуть наклонил голову. Так рассматривают тело на ложе: внимательно и без смущения.'),
+ {mood:'tense'},
  N('Имхотеп','Сегодня ты похожа на тех, кого приносят ко мне. Бледная. И руки холодные, я уверен.'),
  {ch:[
   {t:'Спрятать руки за спину',go:'d1',set:{imh:1,sus:1}},
@@ -547,6 +560,7 @@ const S=[
  {L:'d3'},N('Имхотеп','Мёртвые не меняются, госпожа. А ты сегодня изменилась. Это любопытнее.'),
  {L:'d4'},
  {em:['imh','serious']},
+ {mood:'dread'},
  N('Имхотеп','Скажи-ка... с богом ничего не случилось? Ночью земля дрожала. Говорят, так бывает, когда боги ссорятся.'),
  {fx:'heart'},
  T('Внутри поднялась волна ужаса — холодная, как нильская вода в месяц половодья. По спине скатилась капля пота.'),
@@ -559,6 +573,7 @@ const S=[
  {L:'e3'},T('Тишина растянулась. Имхотеп ждал — терпеливо, как ждут, пока натрон вытянет из тела влагу.'),
  {L:'e4'},
  {em:['imh',null]},
+ {mood:'tense'},
  {show:'khon',at:'l'},
  {sfx:'steps'},
  N('Хонсумес','Сатмут! Вот ты где.'),
@@ -566,12 +581,14 @@ const S=[
  N('Хонсумес','Прости, жрец. Сестра нужна мне.'),
  N('Имхотеп','Конечно. Береги руки, будущая супруга бога. Им ещё многое предстоит.'),
  {hide:'imh'},
+ {mood:null},
  T('Он отступил в тень так же бесшумно, как появился. Сатмут поняла, что всё это время не дышала.'),
  {hide:'all'},
 
  {bg:'pier'},
  {title:'Сцена V',h:'Пристань',p:'Раннее утро. У ладьи Амона-Ра.'},
  T('Солнце едва поднялось, а жара уже лежала на камнях тяжёлым покрывалом. У пристани покачивалась ладья Амона-Ра с золотой головой овна на носу. Её готовили к празднику — будто бог вот-вот выйдет к народу.'),
+ {mood:'warm'},
  T('Нил блестел. Кричали ибисы. Рыбаки тянули сети. Мир был слишком спокойным.'),
  {show:'khon',at:'c'},
  N('Хонсумес','Держи. Только не смейся.'),
@@ -591,8 +608,9 @@ const S=[
  T('Он замолчал. Начал снова.'),
  N('Хонсумес','Когда тебя посвятят, ты станешь супругой бога, и я уже не смогу... То есть я хотел, чтобы ты знала, что я...'),
  T('Он смешно наморщил лоб — как в детстве, когда не мог вспомнить знак в свитке. Сатмут улыбнулась. Впервые за это утро.'),
+ {mood:'tense'},
  {fx:'blood'},
- {em:['khon','worried']},
+ {em:['khon','bleed']},
  T('А потом увидела каплю. Тёмную. Она медленно скатилась из носа Хонсумеса к губе.'),
  {n:'Сатмут',t:'У тебя кровь.'},
  N('Хонсумес','А? Пустяки. Жара.'),
@@ -607,6 +625,7 @@ const S=[
  N('Хонсумес','Знаешь, что сказал дух перед тем, как всё началось? «Солнце упало». Я думаю... может, Хонсу недоволен мной.'),
  {sfx:'drip'},
  T('Кровь продолжала капать на белый лён его одеяния. Кап. Кап.'),
+ {mood:'dread'},
  H('«Ночью. Когда затряслась земля».'),
  H('«Я знаю, когда затряслась земля».'),
  {fx:'ring'},
@@ -622,11 +641,12 @@ const S=[
 const LBL={};S.forEach((c,i)=>{if(c.L)LBL[c.L]=i});
 
 /* ---------- движок ---------- */
-const fresh=()=>({i:0,cur:0,bg:null,ch:{},em:{},cg:null,f:{sus:0,imh:0,khon:0,mem:0},gems:15,log:[],grim:0});
+const fresh=()=>({i:0,cur:0,bg:null,ch:{},em:{},cg:null,mood:null,f:{sus:0,imh:0,khon:0,mem:0},gems:15,log:[],grim:0});
 window.__st=()=>G;
 let G=fresh(),typing=null,full='',wait=null,auto=false,autoT=null,timerT=null,mode='title';
 const box=$('#box'),nm=$('#nm'),tx=$('#tx'),more=$('#more'),stage=$('#stage');
 
+function setMood(m){stage.classList.remove('mood-tense','mood-dread','mood-warm');if(m)stage.classList.add('mood-'+m)}
 function setCg(n){const e=$('#cg');if(n){e.innerHTML=`<picture><source media="(max-aspect-ratio:4/5)" srcset="img/cg_${n}_v.webp"><img src="img/cg_${n}.webp" alt="" style="object-position:${({ritual:'48% 50%',statue:'74% 50%',final:'50% 50%'})[n]||'50% 50%'}"></picture>`;void e.offsetWidth;e.classList.add('on')}else{e.classList.remove('on')}}
 function setBg(n){$('#bg').innerHTML=n?`<div><img src="img/bgr_${n}.webp" alt=""></div>`:'';PT.set(n);if(!G.grim)AU.amb(AMB[n]||null)}
 let lastSpk=null;
@@ -667,7 +687,8 @@ function run(){
  while(G.i<S.length){
   const c=S[G.i];G.cur=G.i;G.i++;
   if(c.L)continue;
-  if(c.bg){G.bg=c.bg;setBg(c.bg);continue}
+  if(c.bg){G.bg=c.bg;setBg(c.bg);G.mood=null;setMood(null);$('#drops').innerHTML='';continue}
+  if('mood' in c){G.mood=c.mood;setMood(c.mood);continue}
   if(c.show){G.ch[c.show]=c.at||'c';G.em=G.em||{};G.em[c.show]=c.e||null;renderChars(c.show);continue}
   if(c.em){G.em=G.em||{};G.em[c.em[0]]=c.em[1]||null;renderChars();continue}
   if('cg' in c){G.cg=c.cg;setCg(c.cg);continue}
@@ -770,7 +791,7 @@ function load(d){
  G={...fresh(),...d,i:d.i};mode='game';
  ['#title','#card','#big','#choices','#endOv'].forEach(s=>$(s).classList.add('hid'));
  $('#top').classList.remove('hid');stage.classList.toggle('grim',!!G.grim);
- AU.cur=null;setBg(G.bg);setCg(G.cg);if(G.grim)AU.amb('dread');renderChars();gems();wait=null;run();
+ AU.cur=null;setBg(G.bg);setCg(G.cg);setMood(G.mood);if(G.grim)AU.amb('dread');renderChars();gems();wait=null;run();
 }
 function start(){AU.init();AU.ctx?.resume?.();AU.sfx('tick');$('#title').classList.add('hid');intro(()=>{AU.amb(null);load(fresh())})}
 function home(){mode='title';AU.amb(null);clearTimeout(autoT);clearTimeout(timerT);clearInterval(typing);LS.set('satmut.auto',snap());$('#top').classList.add('hid');box.classList.add('hid');$('#choices').classList.add('hid');$('#card').classList.add('hid');$('#big').classList.add('hid');$('#title').classList.remove('hid');refreshTitle()}
@@ -848,6 +869,18 @@ hot?.ready?hot.ready(boot):boot(hot?.data??{});
 #chars .ch.l{left:26%}#chars .ch.c{left:50%}#chars .ch.r{left:74%}
 #chars .ch.dim{filter:brightness(.74) drop-shadow(0 10px 30px rgba(20,8,0,.55))}
 @media (max-aspect-ratio:4/5){#chars .ch.l{left:25%}#chars .ch.r{left:75%}#chars .ch.c{left:50%}}
+</style>
+<style id="mood">
+/* mood system: background darkens with tension; characters stay readable */
+#bg{transition:filter 1.4s ease}
+#stage #chars{z-index:2}#stage #drops,#stage #fx{z-index:7}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(10,2,0,.75) 100%)}
+#stage.mood-tense:not(.grim) #bg{filter:brightness(.72) saturate(.8)}
+#stage.mood-tense::before{opacity:.55}
+#stage.mood-dread:not(.grim) #bg{filter:brightness(.5) saturate(.55) sepia(.25) hue-rotate(-12deg)}
+#stage.mood-dread::before{opacity:1;background:radial-gradient(ellipse at 50% 45%,rgba(60,0,0,.08) 30%,rgba(12,0,0,.85) 100%)}
+#stage.mood-dread #chars .ch:not(.dim){filter:brightness(.9) saturate(.85)}
+#stage.mood-warm:not(.grim) #bg{filter:brightness(1.06) saturate(1.1) sepia(.08)}
 </style>
 </body>
 </html>
